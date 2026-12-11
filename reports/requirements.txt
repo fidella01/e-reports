@@ -7,4 +7,5 @@ matplotlib
 openpyxl
 xlsxwriter
 reportlab
+pdfplumber
 
