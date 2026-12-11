@@ -229,7 +229,7 @@ if bad_group:
                "and pick the column that holds the station names. Alerts are off until then.")
 else:
     names = sorted(d["Group"].unique())
-    st.success(f"✅ Found {len(names)} {group}s: {', '.join(names[:6])}{' ...' if len(names) > 6 else ''}"
+    st.success(f"✅ Found {len(names)} {group}s: {', '.join(map(str, names[:6]))}{' ...' if len(names) > 6 else ''}"
                f"  |  Adding up: **{label}**")
 with st.expander("🔍 What the app read from your files (check the columns here)"):
     st.caption("If the headings or columns look wrong or shifted, tell me what you see here.")
