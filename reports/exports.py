@@ -38,7 +38,20 @@ def make_excel(d, label, group, alerts, target):
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
         summary.to_excel(xw, sheet_name="Summary", index=False)
         key.to_excel(xw, sheet_name="Summary", index=False, startrow=len(summary) + 3)
-        by_g.to_excel(xw, sheet_name=f"By {group}"[:31], index=False)
+        safe_group = str(group)
+
+# Remove characters that Excel does not allow in sheet names
+for char in ['\\', '/', '?', '*', ':', '[', ']']:
+    safe_group = safe_group.replace(char, '_')
+
+# Limit worksheet name to 31 characters
+sheet_name = f"By {safe_group}"[:31]
+
+by_g.to_excel(
+    xw,
+    sheet_name=sheet_name,
+    index=False
+)
         p.to_excel(xw, sheet_name="By day", index=False)
         grid.to_excel(xw, sheet_name=f"{group} per day"[:31], index=False)
         (alerts if len(alerts) else pd.DataFrame({"Alerts": ["No alerts"]})).to_excel(xw, sheet_name="Alerts", index=False)
