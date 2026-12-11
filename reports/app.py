@@ -54,8 +54,25 @@ PALETTE = ["#2563EB", "#F97316", "#7C3AED", "#DB2777", "#0891B2", "#CA8A04",
            "#4B5563", "#DC2626", "#9333EA", "#0EA5E9", "#B45309", "#BE185D"]
 
 
+
 def station_colors(names):
-    return {n: PALETTE[i % len(PALETTE)] for i, n in enumerate(sorted(names))}
+    # Remove missing values
+    valid_names = [
+        n for n in names
+        if pd.notna(n)
+    ]
+
+    # Sort safely
+    sorted_names = sorted(
+        valid_names,
+        key=lambda x: str(x).casefold()
+    )
+
+    return {
+        n: PALETTE[i % len(PALETTE)]
+        for i, n in enumerate(sorted_names)
+    }
+
 
 
 st.markdown(f"""<style>
